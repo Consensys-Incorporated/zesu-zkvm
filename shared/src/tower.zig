@@ -399,6 +399,8 @@ test "tower with native Fp2 ops agrees with the Fp-built Fp2" {
     const N = Tower(SoftWithFp2(4, BN_P), 9, 1);
     const a = sampleFp12(A, 11);
     const b = sampleFp12(A, 12);
+    // The pointer casts below replace @bitCast, which 0.17 rejects for extern structs; keep its size check.
+    comptime std.debug.assert(@sizeOf(A.Fp12) == @sizeOf(N.Fp12));
     const an = @as(*const N.Fp12, @ptrCast(&a)).*;
     const bn = @as(*const N.Fp12, @ptrCast(&b)).*;
     const ra = A.Fp12.mul(a, b);

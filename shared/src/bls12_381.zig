@@ -1083,6 +1083,8 @@ test "FastSoft pairing equals the slow backend's" {
     const g2 = SwSlow.g2FromBE(&G2_GEN_BE).?;
     const slow = SwSlow.pair(g1, g2);
     const fast = Sw.pair(Sw.g1FromBE(&G1_GEN_BE).?, Sw.g2FromBE(&G2_GEN_BE).?);
+    // The pointer cast below replaces @bitCast, which 0.17 rejects for extern structs; keep its size check.
+    comptime std.debug.assert(@sizeOf(SwSlow.Fp12) == @sizeOf(@TypeOf(fast)));
     try std.testing.expectEqual(slow, @as(*const SwSlow.Fp12, @ptrCast(&fast)).*);
 }
 
@@ -1177,6 +1179,12 @@ test "embedded self-test vectors pass on the software backend" {
 
 // ── Besu EIP-2537 suites (CSV files come from the pinned zesu dependency via build.zig) ──
 
+/// Debug builds only, not ReleaseSafe. The tag is `.Debug` in Zig 0.16 and `.debug` in 0.17.
+const is_debug = blk: {
+    const Mode = @TypeOf(builtin.mode);
+    break :blk builtin.mode == @field(Mode, if (@hasField(Mode, "Debug")) "Debug" else "debug");
+};
+
 fn csvSuite(comptime kind: Kind, comptime csv: []const u8, comptime stride_in_debug: usize) !void {
     var it = std.mem.splitScalar(u8, csv, '\n');
     var row: usize = 0;
@@ -1185,7 +1193,7 @@ fn csvSuite(comptime kind: Kind, comptime csv: []const u8, comptime stride_in_de
         const line = std.mem.trimEnd(u8, raw, "\r");
         row += 1;
         if (row == 1 or line.len == 0) continue;
-        if (std.debug.runtime_safety and row % stride_in_debug != 0) continue;
+        if (is_debug and row % stride_in_debug != 0) continue;
         // input,result,gas,notes
         var f: [4][]const u8 = .{ "", "", "", "" };
         var idx: usize = 0;
