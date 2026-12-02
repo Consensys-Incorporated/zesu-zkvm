@@ -11,8 +11,8 @@
         // To build against a local zesu source tree instead (no edit to this file):
         //   ZESU_SOURCE=../../zesu make     (or: zig build --fork=../../zesu)
         .zesu = .{
-            .url = "git+https://github.com/Consensys-Incorporated/zesu#9fd1e6e676f5b3ee99e4036d5b767955762f1a9d",
-            .hash = "zesu-0.1.0-UtqpADjKRwAj-TslHFnC7zml1zTZwuWTr_EPpOUDWARm",
+            .url = "git+https://github.com/Consensys-Incorporated/zesu#5fba6a4347cf58f5409afc6c715d1312c99708eb",
+            .hash = "zesu-0.1.0-UtqpAGfSRwCA04A9jpJcsmi3QSU7JbOpO94R6fnvqoPj",
         },
     },
 
