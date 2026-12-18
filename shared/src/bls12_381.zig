@@ -1179,11 +1179,8 @@ test "embedded self-test vectors pass on the software backend" {
 
 // ── Besu EIP-2537 suites (CSV files come from the pinned zesu dependency via build.zig) ──
 
-/// Debug builds only, not ReleaseSafe. The tag is `.Debug` in Zig 0.16 and `.debug` in 0.17.
-const is_debug = blk: {
-    const Mode = @TypeOf(builtin.mode);
-    break :blk builtin.mode == @field(Mode, if (@hasField(Mode, "Debug")) "Debug" else "debug");
-};
+/// Debug builds only, not ReleaseSafe.
+const is_debug = builtin.mode == .debug;
 
 fn csvSuite(comptime kind: Kind, comptime csv: []const u8, comptime stride_in_debug: usize) !void {
     var it = std.mem.splitScalar(u8, csv, '\n');

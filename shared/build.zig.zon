@@ -1,7 +1,7 @@
 .{
     .name = .zkvm_shared,
     .version = "0.1.0",
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .fingerprint = 0xe189876f8ea53eef,
     .dependencies = .{
         // zesu is only used for the Besu EIP-2537 CSV suites under src/evm/precompile/testdata

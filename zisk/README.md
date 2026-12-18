@@ -71,7 +71,7 @@ zisk/
 
 | Dependency | Version | Notes |
 |---|---|---|
-| Zig | 0.16.0 | see `minimum_zig_version` in `build.zig.zon`; CI pins exactly 0.16.0 |
+| Zig | 0.17.1 | see `minimum_zig_version` in `build.zig.zon`; CI pins exactly 0.17.1 |
 | Rust + cargo-zisk | 1.4.0-alpha | ZisK custom Rust toolchain |
 | Zisk source | v1.4.0-alpha | for building `libziskos_staticlib.a` |
 | zesu | pinned in `build.zig.zon` | fetched by `zig build`; `ZESU_SOURCE=<dir>` (`--fork`) builds a local checkout, `-Dzesu_obj` links a pre-built object |

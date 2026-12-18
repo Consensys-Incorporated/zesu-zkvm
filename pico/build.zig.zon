@@ -1,7 +1,7 @@
 .{
     .name = .zesu_pico,
     .version = "0.1.0",
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .fingerprint = 0x9847e97aa27c6081,
     .dependencies = .{
         // zesu, pinned to a commit that exports `addGuestObject`. Its build.zig is imported to
