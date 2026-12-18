@@ -99,8 +99,7 @@ pub fn build(b: *std.Build) void {
     const run_cmd = b.addSystemCommand(&.{"runner/target/release/zesu-openvm-runner"});
     run_cmd.addArtifactArg(exe);
     run_cmd.step.dependOn(b.getInstallStep());
-    // Zig 0.17 replaced `b.args` with `addPassthruArgs`.
-    if (comptime @hasDecl(std.Build.Step.Run, "addPassthruArgs")) run_cmd.addPassthruArgs() else if (b.args) |args| run_cmd.addArgs(args);
+    run_cmd.addPassthruArgs();
     run_step.dependOn(&run_cmd.step);
 
     _ = b.step("test", "Run unit tests");

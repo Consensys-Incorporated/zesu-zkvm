@@ -88,8 +88,7 @@ pub fn build(b: *std.Build) void {
     const run_cmd = b.addSystemCommand(&.{ "ziskemu", "-e" });
     run_cmd.addArtifactArg(exe);
     run_cmd.step.dependOn(b.getInstallStep());
-    // Zig 0.17 replaced `b.args` with `addPassthruArgs`.
-    if (comptime @hasDecl(std.Build.Step.Run, "addPassthruArgs")) run_cmd.addPassthruArgs() else if (b.args) |args| run_cmd.addArgs(args);
+    run_cmd.addPassthruArgs();
     run_step.dependOn(&run_cmd.step);
 
     // Placeholder test step
@@ -106,8 +105,4 @@ fn guestFeatures(zisk: bool) GuestObjectArg {
 }
 
 const add_guest_object = @typeInfo(@TypeOf(zesu_build.addGuestObject)).@"fn";
-// Zig 0.17 reflects parameters as `param_types`, 0.16 as `params`.
-const GuestObjectArg = if (@hasField(@TypeOf(add_guest_object), "param_types"))
-    add_guest_object.param_types[3].?
-else
-    add_guest_object.params[3].type.?;
+const GuestObjectArg = add_guest_object.param_types[3].?;
