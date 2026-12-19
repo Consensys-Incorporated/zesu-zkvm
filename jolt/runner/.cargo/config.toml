@@ -1,0 +1,13 @@
+# Applies to this runner and to metal/ below it.
+#
+# On x86-64, part of Jolt's and Akita's SIMD is chosen at compile time
+# (`cfg(target_feature = "avx2")` in akita-cpu-backend and jolt-algebra), and Jolt ships no cargo
+# configuration that turns it on, so a default build would leave those kernels scalar.
+# x86-64-v3 is the Haswell-and-later baseline: AVX2, BMI2, FMA. The binary then needs a CPU with
+# AVX2. For a machine with AVX-512, build with
+#   RUSTFLAGS="-C target-cpu=native" make runner
+# (the environment variable replaces this setting).
+#
+# aarch64 needs nothing here: NEON is part of its baseline.
+[target.'cfg(target_arch = "x86_64")']
+rustflags = ["-C", "target-cpu=x86-64-v3"]
