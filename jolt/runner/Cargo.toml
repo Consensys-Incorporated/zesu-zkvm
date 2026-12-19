@@ -1,0 +1,62 @@
+[package]
+name = "zesu-jolt-runner"
+version = "0.1.0"
+edition = "2021"
+description = "Host runner for the zesu-jolt zkVM guest"
+
+[[bin]]
+name = "zesu-jolt-runner"
+path = "src/main.rs"
+
+[workspace]
+
+# Jolt is used from a source checkout, a sibling of zesu-zkvm (`make jolt-src` clones it at the
+# commit the Makefile pins). It has no releases with the lattice prover, and its Akita
+# dependencies need the [patch] sections below to point back into the same checkout, which a git
+# dependency cannot express.
+[dependencies]
+common = { path = "../../../jolt/common" }
+jolt-host = { path = "../../../jolt/crates/jolt-host" }
+jolt-program = { path = "../../../jolt/crates/jolt-program" }
+jolt-witness = { path = "../../../jolt/crates/jolt-witness" }
+tracer = { path = "../../../jolt/tracer", features = ["std"] }
+# `akita` selects the lattice PCS at compile time; without it these crates prove with Dory.
+jolt-prover = { path = "../../../jolt/crates/jolt-prover", features = ["akita"] }
+jolt-verifier = { path = "../../../jolt/crates/jolt-verifier", features = ["akita"] }
+jolt-akita = { path = "../../../jolt/crates/jolt-akita" }
+jolt-transcript = { path = "../../../jolt/crates/jolt-transcript" }
+# Host side of the inlines the guest uses: the tracer finds them through `inventory`, so they
+# only have to be linked (see the `use ... as _` lines in main.rs).
+jolt-inlines-sha2 = { path = "../../../jolt/jolt-inlines/sha2", features = ["host"] }
+jolt-inlines-keccak256 = { path = "../../../jolt/jolt-inlines/keccak256", features = ["host"] }
+object = { version = "0.41", default-features = false, features = ["read_core", "elf", "std"] }
+bincode = { version = "2", features = ["serde"] }
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+eyre = "0.6"
+libc = "0.2"
+
+# main.rs is shared with metal/Cargo.toml, which turns this feature on; here it never is.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("metal"))'] }
+
+# Jolt's own release profile. Fat LTO matters for the prover's speed.
+[profile.release]
+lto = "fat"
+
+# From Jolt's workspace Cargo.toml (the ones this crate graph uses): cargo only applies the
+# patches of the top-level workspace, which here is this crate.
+[patch.crates-io]
+ark-bn254 = { git = "https://github.com/a16z/arkworks-algebra", branch = "dev/twist-shout" }
+ark-ff = { git = "https://github.com/a16z/arkworks-algebra", branch = "dev/twist-shout" }
+ark-ec = { git = "https://github.com/a16z/arkworks-algebra", branch = "dev/twist-shout" }
+ark-serialize = { git = "https://github.com/a16z/arkworks-algebra", branch = "dev/twist-shout" }
+
+# Akita depends on Jolt crates by git URL; point them at the checkout so there is one copy.
+[patch."https://github.com/a16z/jolt"]
+jolt-algebra = { path = "../../../jolt/crates/jolt-algebra" }
+jolt-claim-expr = { path = "../../../jolt/crates/jolt-claim-expr" }
+jolt-field = { path = "../../../jolt/crates/jolt-field" }
+jolt-poly = { path = "../../../jolt/crates/jolt-poly" }
+jolt-sumcheck = { path = "../../../jolt/crates/jolt-sumcheck" }
+jolt-transcript = { path = "../../../jolt/crates/jolt-transcript" }
+jolt-zk = { path = "../../../jolt/crates/jolt-zk" }

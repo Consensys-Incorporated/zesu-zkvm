@@ -1,0 +1,18 @@
+.{
+    .name = .zesu_jolt,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.1",
+    .fingerprint = 0xae93f710d80d5006,
+    .dependencies = .{
+        // zesu, pinned to a commit that exports `addGuestObject`. Its build.zig is imported to
+        // build the guest object with Jolt's own ISA target. To bump the pin:
+        //   zig fetch --save=zesu "git+https://github.com/Consensys-Incorporated/zesu#<commit>"
+        // To build against a local zesu source tree instead (no edit to this file):
+        //   ZESU_SOURCE=../../zesu make     (or: zig build --fork=../../zesu)
+        .zesu = .{
+            .url = "git+https://github.com/Consensys-Incorporated/zesu#5fba6a4347cf58f5409afc6c715d1312c99708eb",
+            .hash = "zesu-0.1.0-UtqpAGfSRwCA04A9jpJcsmi3QSU7JbOpO94R6fnvqoPj",
+        },
+    },
+    .paths = .{"."},
+}

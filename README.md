@@ -13,13 +13,14 @@ zkVM target.
 | [`openvm/`](openvm/) | [openvm](https://github.com/openvm-org/openvm) | Working (emulation only, no proofs) |
 | [`linea/`](linea/) | [Linea zkVM](https://github.com/Consensys/linea-zkvm) | Working |
 | [`pico/`](pico/) | [Pico 3.1.5](https://github.com/brevis-network/pico) (`v3.1.5`) | Execution works; see its README |
+| [`jolt/`](jolt/) | [Jolt](https://github.com/a16z/jolt) (`main` at `307794e8`, lattice prover) | Execution works; proving works up to 2^28 cycles, short of a full block; see its README |
 
 The zkVM-independent crypto (pure-Zig primitives, curve code generic over a field backend, and
 their unit tests) lives in [`shared/`](shared/) and is used by the targets above.
 
 ## Building
 
-`zisk/`, `sp1/` and `pico/` build zesu themselves, for their own ISA target, from the commit
+`zisk/`, `sp1/`, `pico/` and `jolt/` build zesu themselves, for their own ISA target, from the commit
 pinned in their `build.zig.zon` (zesu's `addGuestObject`); `ZESU_SOURCE=../../zesu make`
 builds a local checkout instead. See their READMEs.
 
@@ -72,6 +73,7 @@ zesu-zkvm/
   zisk/     — Zisk zkVM guest (Zig + libziskos.a)
   sp1/      — SP1 zkVM guest (Zig + SP1's libzkevm.a)
   pico/     — Pico zkVM guest
+  jolt/     — Jolt zkVM guest
   openvm/   — OpenVM guest (Zig ELF)
   linea/    — Linea zkVM guest (Zig ELF, stripped)
 ```
